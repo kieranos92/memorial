@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Diary &mdash; Jeremiah O'Shaughnessy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-inner">
+    <div class="nav-title">Jeremiah O'Shaughnessy<span>Leinster Regiment &mdash; 1914&ndash;1915</span></div>
+    <nav class="site">
+      <a href="index.html">Memorial</a>
+      <a href="diary.html" aria-current="page">The Diary</a>
+      <a href="ypres.html">Return to Ypres</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>The Diary</h1>
+  <p>
+    Jeremiah carried this pocket diary throughout his service. Each photocopied
+    page appears on the left; the transcription on the right. Use the controls
+    to move through the diary page by page.
+  </p>
+
+  <div class="diary-controls">
+    <button id="prev">&larr; Previous</button>
+    <span class="diary-counter" id="counter">Page 1 of 1</span>
+    <button id="next">Next &rarr;</button>
+  </div>
+
+  <section class="diary-stage">
+    <div class="diary-scan" id="scan"><!-- image or placeholder injected here --></div>
+    <div class="diary-text">
+      <div class="entry-date" id="entry-date"></div>
+      <div class="transcription" id="transcription"></div>
+      <div class="editorial" id="editorial"></div>
+    </div>
+  </section>
+
+  <div class="diary-controls">
+    <button id="prev2">&larr; Previous</button>
+    <span class="diary-counter" id="counter2"></span>
+    <button id="next2">Next &rarr;</button>
+  </div>
+
+</main>
+
+<footer class="site">
+  <p class="laststand">Kept daily on active service until 7 February 1915.</p>
+  <p>In memory of Lance Corporal Jeremiah O'Shaughnessy &middot; Leinster Regiment &middot; Menin Gate, Panel 44</p>
+</footer>
+
+<script>
+/* =========================================================================
+   DIARY CONTENT  —  THIS IS THE PART YOU EDIT.
+   Add one { } block per diary page, in order. Fields:
+     img          : path to the photocopy scan, e.g. "diary/page-01.jpg"
+                    (leave as "" to show a placeholder box for now)
+     date         : the date shown on that page (any text you like)
+     transcription: your transcribed text. Line breaks are preserved.
+     editorial    : optional note from you (context, names, what's illegible).
+   ========================================================================= */
+const PAGES = [
+  {
+    img: "",
+    date: "1 January 1915",
+    transcription: "[ Transcribe this diary page here. Press Enter for new lines\u2014\nthey will be kept exactly as written. ]",
+    editorial: "Editor's note (optional): add context, identify names, mark anything illegible."
+  },
+  {
+    img: "",
+    date: "2 January 1915",
+    transcription: "[ Next page's transcription. Delete these example blocks and add one block per real page. ]",
+    editorial: ""
+  }
+  // , { img:"diary/page-03.jpg", date:"3 January 1915", transcription:"...", editorial:"" }
+];
+
+/* ---------- viewer logic (no need to edit below) ---------- */
+let i = 0;
+const scan = document.getElementById('scan');
+const dDate = document.getElementById('entry-date');
+const dText = document.getElementById('transcription');
+const dEd   = document.getElementById('editorial');
+
+function render() {
+  const p = PAGES[i] || {};
+  if (p.img) {
+    scan.innerHTML = '<img src="' + p.img + '" alt="Diary page, ' + (p.date||'') + '">';
+  } else {
+    scan.innerHTML = '<div class="placeholder">DIARY PAGE SCAN<br>add "diary/page-' +
+      String(i+1).padStart(2,'0') + '.jpg" then set img in the PAGES list</div>';
+  }
+  dDate.textContent = p.date || '';
+  dText.textContent = p.transcription || '';
+  dEd.textContent = p.editorial || '';
+  dEd.style.display = p.editorial ? 'block' : 'none';
+
+  const label = 'Page ' + (i+1) + ' of ' + PAGES.length;
+  document.getElementById('counter').textContent = label;
+  document.getElementById('counter2').textContent = label;
+  ['prev','prev2'].forEach(id => document.getElementById(id).disabled = (i===0));
+  ['next','next2'].forEach(id => document.getElementById(id).disabled = (i===PAGES.length-1));
+}
+function go(d){ i = Math.max(0, Math.min(PAGES.length-1, i+d)); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+['prev','prev2'].forEach(id=>document.getElementById(id).onclick=()=>go(-1));
+['next','next2'].forEach(id=>document.getElementById(id).onclick=()=>go(1));
+document.addEventListener('keydown', e => { if(e.key==='ArrowLeft')go(-1); if(e.key==='ArrowRight')go(1); });
+render();
+</script>
+
+</body>
+</html>

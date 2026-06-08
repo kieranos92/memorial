@@ -1,0 +1,157 @@
+/* =========================================================================
+   Jeremiah O'Shaughnessy Memorial — shared stylesheet
+   Aesthetic: WW1-era sepia. Aged paper, faded ink, letterpress headings.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Special+Elite&display=swap');
+
+:root {
+  --paper:        #f2e6cf;   /* aged paper base            */
+  --paper-dark:   #e6d4b0;   /* deeper tone for panels     */
+  --paper-edge:   #d8c193;   /* vignette / borders         */
+  --ink:          #3a2c1a;   /* dark sepia ink             */
+  --ink-soft:     #5c4a32;   /* faded ink for body         */
+  --ink-faint:    #8a7350;   /* captions, metadata         */
+  --accent:       #6b3a2a;   /* oxblood — regimental red   */
+  --rule:         #b59a6a;   /* hairline rules             */
+  --shadow:       rgba(58, 44, 26, 0.28);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.18rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  background-color: var(--paper);
+  /* layered sepia texture: soft vignette + faint grain */
+  background-image:
+    radial-gradient(ellipse at center, rgba(242,230,207,0) 40%, rgba(120,95,55,0.28) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, .nav-title {
+  font-family: 'Special Elite', 'Courier New', monospace;
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 0.2em; }
+h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin: 2em 0 0.6em; }
+h3 { font-size: 1.25rem; margin: 1.6em 0 0.4em; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(107,58,42,0.35); }
+a:hover { border-bottom-color: var(--accent); }
+
+p { margin: 0 0 1.1em; }
+
+/* ---------- Layout shell ---------- */
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 1.4rem; }
+
+/* ---------- Header / nav ---------- */
+header.site {
+  border-bottom: 3px double var(--rule);
+  background: rgba(230, 212, 176, 0.55);
+}
+.nav-inner {
+  max-width: 1040px; margin: 0 auto; padding: 1rem 1.4rem;
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: 0.6rem 1.4rem;
+}
+.nav-title { font-size: 1.05rem; color: var(--ink); }
+.nav-title span { display: block; font-size: 0.72rem; color: var(--ink-faint); letter-spacing: 0.18em; text-transform: uppercase; }
+nav.site a {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em;
+  margin-left: 1.1rem; border: none; color: var(--ink-soft);
+}
+nav.site a:hover, nav.site a[aria-current="page"] { color: var(--accent); }
+nav.site a[aria-current="page"] { border-bottom: 2px solid var(--accent); }
+
+/* ---------- Hero (home) ---------- */
+.hero { text-align: center; padding: 3.4rem 0 2.4rem; }
+.hero .rank { font-family:'Special Elite',monospace; letter-spacing:0.25em; text-transform:uppercase; font-size:0.85rem; color:var(--ink-faint); }
+.hero .dates { font-size: 1.1rem; color: var(--ink-faint); font-style: italic; margin-top: 0.4rem; }
+.hero .regiment { margin-top: 0.3rem; color: var(--accent); font-family:'Special Elite',monospace; font-size:0.95rem; letter-spacing:0.08em; }
+.divider { width: 120px; height: 0; border-top: 1px solid var(--rule); margin: 1.8rem auto; position: relative; }
+.divider::after { content: "\271D"; position: absolute; top: -0.85em; left: 50%; transform: translateX(-50%); background: var(--paper); padding: 0 0.5rem; color: var(--accent); font-size: 1.2rem; }
+
+/* ---------- Portrait / photographs ---------- */
+figure.photo { margin: 2rem auto; text-align: center; }
+figure.photo img {
+  max-width: 100%; border: 10px solid #fff8ec;
+  box-shadow: 0 8px 26px var(--shadow);
+  filter: sepia(0.55) contrast(0.95) brightness(0.98);
+  outline: 1px solid var(--paper-edge);
+}
+figure.photo figcaption { margin-top: 0.7rem; font-size: 0.9rem; font-style: italic; color: var(--ink-faint); }
+
+/* placeholder box for not-yet-uploaded media */
+.placeholder {
+  border: 2px dashed var(--paper-edge);
+  background: repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(181,154,106,0.08) 12px, rgba(181,154,106,0.08) 24px);
+  color: var(--ink-faint); font-family:'Special Elite',monospace; font-size:0.82rem;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  padding: 2rem 1rem; min-height: 220px; letter-spacing: 0.04em;
+}
+
+/* ---------- Diary viewer ---------- */
+.diary-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; align-items: start; }
+@media (max-width: 760px) { .diary-stage { grid-template-columns: 1fr; } }
+
+.diary-scan .placeholder, .diary-scan img { width: 100%; }
+.diary-scan img {
+  border: 8px solid #fff8ec; box-shadow: 0 8px 26px var(--shadow);
+  filter: sepia(0.5) contrast(0.96);
+}
+.diary-text {
+  background: var(--paper-dark);
+  border: 1px solid var(--paper-edge);
+  border-left: 4px solid var(--accent);
+  padding: 1.4rem 1.6rem;
+  box-shadow: inset 0 0 40px rgba(120,95,55,0.08);
+}
+.diary-text .entry-date { font-family:'Special Elite',monospace; color: var(--accent); font-size: 0.95rem; letter-spacing:0.06em; margin-bottom: 0.8rem; }
+.diary-text .transcription { white-space: pre-wrap; }
+.diary-text .editorial { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px dotted var(--rule); font-size: 0.92rem; font-style: italic; color: var(--ink-faint); }
+
+.diary-controls { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin: 1.8rem 0 0.6rem; }
+.diary-controls button {
+  font-family:'Special Elite',monospace; font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase;
+  background: var(--ink); color: var(--paper); border: none; padding: 0.6rem 1.1rem; cursor: pointer;
+  box-shadow: 0 3px 0 rgba(58,44,26,0.5);
+}
+.diary-controls button:hover:not(:disabled) { background: var(--accent); }
+.diary-controls button:disabled { opacity: 0.35; cursor: default; box-shadow:none; }
+.diary-counter { font-family:'Special Elite',monospace; font-size:0.85rem; color: var(--ink-faint); }
+
+/* ---------- Cards / general panels ---------- */
+.panel { background: rgba(230,212,176,0.4); border: 1px solid var(--paper-edge); padding: 1.6rem 1.8rem; margin: 1.6rem 0; }
+
+/* gallery grid for the Ypres page */
+.gallery { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 1.2rem; margin: 1.6rem 0; }
+.gallery figure { margin: 0; }
+.gallery img, .gallery .placeholder { width:100%; aspect-ratio: 4/3; object-fit: cover; }
+.gallery img { border: 8px solid #fff8ec; box-shadow: 0 6px 18px var(--shadow); filter: sepia(0.5) contrast(0.95); }
+.gallery figcaption { font-size:0.82rem; font-style:italic; color:var(--ink-faint); margin-top:0.4rem; text-align:center; }
+
+/* ---------- Footer ---------- */
+footer.site {
+  margin-top: 4rem; border-top: 3px double var(--rule);
+  background: rgba(230,212,176,0.5);
+  text-align:center; padding: 2rem 1rem;
+  font-size: 0.82rem; color: var(--ink-faint); letter-spacing: 0.04em;
+}
+footer.site .laststand { font-family:'Special Elite',monospace; color: var(--accent); letter-spacing:0.1em; }
+
+/* page-load reveal */
+main { animation: fade 1.1s ease both; }
+@keyframes fade { from { opacity:0; transform: translateY(8px);} to {opacity:1; transform:none;} }
